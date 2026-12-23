@@ -1,6 +1,6 @@
 # Linking
 
-`maple.js` in the [starter](/quick-start#_2-get-the-starter) does all of this for you. Read on if you're using another language, or want to know how it works.
+`maple.js` in the [starter](/quick-start#let-other-people-use-it) does all of this for you. Read on if you're using another language, or want to know how it works.
 
 Maple uses the standard [OAuth device flow](https://datatracker.ietf.org/doc/html/rfc8628), so your language may already have a library for it. There's no client secret.
 

@@ -1,34 +1,24 @@
 # Quick start
 
-Make a speaker that shows up in Maple Connect, then control it from Maple. It takes about five minutes, and what you end up with is a good base for your own app.
+Make a speaker that shows up in Maple Connect, then control it from Maple. It takes a few minutes, and what you end up with is a good base for your own app.
 
-You need a Maple account and [Node.js](https://nodejs.org) 22 or later. Using another language? See [Linking](/linking).
+You need a Maple account and [Node.js](https://nodejs.org) 22 or later. Using another language? See [Personal tokens](/personal-tokens) or [Linking](/linking).
 
 ## 1. Make an app
 
-[Create an app](https://play.maple.music/developers/new) in Maple. Give it a name, tick **Appear in Maple Connect**, and copy its client ID.
+[Create an app](https://play.maple.music/developers/new) in Maple. Give it a name, tick **Appear in Maple Connect**, and press **Create app**. Then press **Create token** at the top, and copy the token.
 
 ## 2. Get the starter
 
-<a href="/starter.zip" target="_self" download>Download starter.zip</a> and unzip it.
+<a href="/starter.zip" target="_self" download>Download starter.zip</a>, unzip it, and paste your token into `token.env`:
 
-| File             | What it's for                                                                   |
-| ---------------- | ------------------------------------------------------------------------------- |
-| `app.js`         | Your app. It starts out as a speaker that pretends to play three songs.         |
-| `maple.js`       | Links your app, keeps it linked, and connects to Maple. You can leave it alone. |
-| `remote.js`      | A remote that lists and controls your devices.                                  |
-| `now-playing.js` | Shows what you're listening to in Maple.                                        |
-| `share.js`       | Shares a song as your listening activity.                                       |
-
-## 3. Add your client ID
-
-Paste it at the top of `maple.js`. It isn't a secret.
-
-```js
-const CLIENT_ID = 'PASTE_YOUR_CLIENT_ID';
+```ini
+MAPLE_TOKEN=maple_…
 ```
 
-## 4. Run it
+Keep that file private. Anyone who has your token can use your app as you.
+
+## 3. Run it
 
 In a terminal, in the starter's folder:
 
@@ -37,15 +27,11 @@ npm install
 npm start
 ```
 
-It prints a link. Open it, check that it's your app, and choose **Allow**. A few seconds later:
-
 ```
 My speaker is in Maple Connect.
 ```
 
-You only do this once. The next time, it connects by itself. If the app is just for you, you can skip this step with a [personal token](/personal-tokens).
-
-## 5. Control it
+## 4. Control it
 
 Open Maple, press the devices button, and pick **My speaker**. Press play, skip a song or change the volume, and your app prints what it was told to do:
 
@@ -69,13 +55,23 @@ This is all of `app.js`:
 
 ## Try the others
 
-Each one needs its own permission. Turn it on in [your app](https://play.maple.music/developers), then run the file.
+The starter has three more small apps. Tick the permission on [your app's page](https://play.maple.music/developers) and save, then run the file. Your token stays the same.
 
-| Run                   | Permission                     | Guide                                                    |
-| --------------------- | ------------------------------ | -------------------------------------------------------- |
-| `node remote.js`      | See and control your devices   | [Remotes](/remotes)                                      |
-| `node now-playing.js` | See what you're listening to   | [Listening activity](/listening#show-what-someone-plays) |
-| `node share.js`       | Share what you're listening to | [Listening activity](/listening)                         |
+| Run                   | What it does                             | Permission                         | Guide                                                      |
+| --------------------- | ---------------------------------------- | ---------------------------------- | ---------------------------------------------------------- |
+| `node remote.js`      | Lists and controls your devices          | See and control your Maple devices | [Remotes](/remotes)                                        |
+| `node now-playing.js` | Shows what you're listening to in Maple  | See what you're listening to       | [Listening activity](/listening#show-what-someone-plays)   |
+| `node share.js`       | Shares a song as your listening activity | Share what you're listening to     | [Listening activity](/listening#share-what-your-app-plays) |
+
+## Let other people use it
+
+Your token only works for you. To let anyone link your app to their own account:
+
+1. Remove your token from `token.env`.
+2. Copy the client ID from your app's page, and paste it at the top of `maple.js`. It isn't a secret.
+3. Run the app. It prints a link where they can allow it.
+
+`maple.js` keeps it linked from then on. [Linking](/linking) explains how that works.
 
 ## Building with AI
 

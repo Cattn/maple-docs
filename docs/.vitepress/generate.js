@@ -13,7 +13,7 @@ const about =
 
 const facts = [
 	'There is no client secret and no redirect URL. Linking always uses the OAuth device flow, and `offline_access` must be in `scope`.',
-	"If the app is only for its maker, suggest a personal token from the app's page in Maple. It starts with `maple_`, goes in the same `Authorization: Bearer` header, never expires, and needs no linking or refreshing. Read it from an environment variable, and never write it into code.",
+	"If the app is only for its maker, suggest a personal token from the app's page in Maple. It starts with `maple_`, goes in the same `Authorization: Bearer` header, never expires, and needs no linking or refreshing. In the starter it goes in \`token.env\`. Never write it into code.",
 	'Never use browser JavaScript to call the API. Requests and sockets from a web page are refused. Use Node.js or another server, desktop, mobile or device runtime.',
 	'Every token refresh returns a new refresh token. Save it immediately. Reusing an old one after 5 minutes unlinks every copy of the app on that account.',
 	'The real-time API is Socket.IO v4, not plain WebSocket. Use a Socket.IO client library, with the `websocket` transport and an `Authorization: Bearer` header.',
@@ -50,7 +50,10 @@ function summary({ source }) {
 export function generate(sidebar) {
 	const output = {};
 	const starter = readdirSync(join(root, 'starter')).filter((name) => /\.(js|json)$/.test(name));
-	const files = starter.map((name) => [`maple-starter/${name}`, strToU8(read(`starter/${name}`))]);
+	const extras = { 'token.env': 'token.env', gitignore: '.gitignore' };
+	const files = [...starter.map((name) => [name, name]), ...Object.entries(extras)].map(
+		([from, to]) => [`maple-starter/${to}`, strToU8(read(`starter/${from}`))]
+	);
 	output['starter.zip'] = zipSync(Object.fromEntries(files), { mtime: new Date('2026-01-01') });
 
 	const list = facts.map((fact) => `- ${fact}`).join('\n');
@@ -113,7 +116,7 @@ ${pages.map((entry) => `---\n\nSource: ${entry.url}\n\n${toMarkdown(entry, inclu
 
 # Starter project
 
-These files are in ${site}/starter.zip. Paste the client ID at the top of \`maple.js\`, then run \`npm install\` and \`npm start\`.
+These files are in ${site}/starter.zip. Paste a personal token after \`MAPLE_TOKEN=\` in \`token.env\`, then run \`npm install\` and \`npm start\`. To link other people's accounts instead, leave \`token.env\` empty and paste the client ID at the top of \`maple.js\`.
 
 ${shown.map((name) => `## ${name}\n\n${code(`starter/${name}`)}`).join('\n\n')}
 `;

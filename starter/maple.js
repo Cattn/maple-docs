@@ -1,11 +1,16 @@
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { io } from 'socket.io-client';
 
 const CLIENT_ID = 'PASTE_YOUR_CLIENT_ID';
-const PERSONAL_TOKEN = process.env.MAPLE_TOKEN;
 const API = 'https://api.maple.music';
-const DEVICE_ID = '00000000-0000-4000-8000-000000000001';
 const TOKENS = new URL('tokens.json', import.meta.url);
+const TOKEN_FILE = fileURLToPath(new URL('token.env', import.meta.url));
+
+if (existsSync(TOKEN_FILE)) process.loadEnvFile(TOKEN_FILE);
+const PERSONAL_TOKEN = process.env.MAPLE_TOKEN;
 
 const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
@@ -34,7 +39,7 @@ async function saveTokens(scope, reply) {
 
 async function link(scope) {
 	if (CLIENT_ID === 'PASTE_YOUR_CLIENT_ID') {
-		throw new Error('Paste your client ID at the top of maple.js.');
+		throw new Error('Paste a personal token in token.env, or your client ID in maple.js.');
 	}
 	const code = await post('/device/code', { scope });
 	if (!code.device_code) throw new Error(`Maple refused to link: ${code.error_description}`);
@@ -81,6 +86,12 @@ export async function request(path, { scopes = [], ...options } = {}) {
 	return response.status === 401 ? send(true) : response;
 }
 
+function deviceId(name) {
+	const hash = createHash('sha256').update(name).digest('hex');
+	const parts = [hash.slice(0, 8), hash.slice(8, 12), `8${hash.slice(13, 16)}`];
+	return [...parts, `8${hash.slice(17, 20)}`, hash.slice(20, 32)].join('-');
+}
+
 export async function connect({ scopes, device, onReady }) {
 	const socket = io(API, { autoConnect: false, transports: ['websocket'] });
 	let renew = false;
@@ -106,7 +117,7 @@ export async function connect({ scopes, device, onReady }) {
 	});
 	socket.on('connect', async () => {
 		if (device) {
-			const registration = { id: DEVICE_ID, protocol: 1, ...device };
+			const registration = { id: deviceId(device.name), protocol: 1, ...device };
 			const reply = await socket.emitWithAck('peer:register', registration);
 			if (!reply.ok) throw new Error(reply.error);
 		}

@@ -14,22 +14,9 @@ Send it like an access token. This shows what you're playing, and needs `listeni
 curl https://api.maple.music/get/me -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-The [starter](/quick-start#_2-get-the-starter) uses your token instead of linking when it's in `MAPLE_TOKEN`:
+The [starter](/quick-start#_2-get-the-starter) reads it from `token.env`, or from `MAPLE_TOKEN` in your environment.
 
-::: code-group
-
-```sh [macOS and Linux]
-MAPLE_TOKEN=YOUR_TOKEN node now-playing.js
-```
-
-```powershell [Windows]
-$env:MAPLE_TOKEN = 'YOUR_TOKEN'
-node now-playing.js
-```
-
-:::
-
-You can use it for [connections](/devices#connecting) too, in the same `Authorization` header.
+You can use it for [connections](/devices#connecting) too, in the same `Authorization` header. If you connect several devices with one token, give each its own `id` when you register.
 
 ## Good to know
 
