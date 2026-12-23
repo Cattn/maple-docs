@@ -1,6 +1,6 @@
 # Connect devices
 
-A Connect device shows up in Maple next to someone's phone and computer. They can see what it's playing and control it. Your app needs `connect:device` and brings its own music.
+A Connect device shows up in Maple next to someone's phone and computer. They can see what it's playing and control it. Your app needs `connect:device`. It can bring its own music, or [receive songs](/transfers) from Maple.
 
 The [quick start](/quick-start) builds a working speaker. This page explains each part of it.
 
@@ -39,6 +39,7 @@ socket.on('connect', async () => {
 | `capabilities.control`  | `true` to be controllable.                                                                            |
 | `capabilities.commands` | The extra controls you support. Maple hides the rest.                                                 |
 | `capabilities.library`  | `true` if people can browse playlists on it.                                                          |
+| `capabilities.receive`  | `true` if it can [receive songs](/transfers#receive-songs). Needs `transfer:receive`.                 |
 
 One connection is one device. Open another connection for each extra speaker.
 
@@ -66,6 +67,27 @@ Answer `connect:command` within 6 seconds with `{ ok: true }`, or `{ ok: false, 
 | `loop`                                        | `mode`                                       |
 | `playIndex`                                   | `index` in the queue you sent, starting at 0 |
 | `playCollection`                              | `kind`, and maybe `id` and `trackId`         |
+| `continue`                                    | `snapshot`, and maybe `replace` and `exact`  |
+| `enqueue`                                     | `tracks`, and maybe `next`                   |
+
+### Continuing a queue
+
+List `continue` in your `commands`, and the music carries on when someone switches to your app. `snapshot` has the `current` song, up to 300 songs `before` it and 300 after it in `queue`, the `position`, and whether it was `playing`.
+
+Find those songs in your own music, or [ask for them](/transfers#asking-for-songs). Then reply with a `result`:
+
+```js
+reply({ ok: true, result: { matched: true, missing: 0 } });
+```
+
+- `matched` is whether you can play the `current` song. If it's `false`, Maple tells the person, and offers to send the song if your app can receive it.
+- `missing` is how many of the other songs you skipped.
+
+### Adding to the queue
+
+List `enqueue` too, and people can add songs to your app's queue while something else plays. It comes with up to 300 `tracks`. Put them at the end, or right after the current song if `next` is `true`. If nothing is playing, start with the first one.
+
+Find or [ask for](/transfers#asking-for-songs) the songs like with `continue`, and reply with the same `result`. Then send your state, so the new songs show up in Maple.
 
 ## Playlists
 

@@ -57,13 +57,14 @@ next → playing Glass Coast
 
 ## Make something else
 
-These are just as short. Tick the permission on [your app's page](https://play.maple.music/developers) and save. Your token stays the same.
+Each of these has an example to start from. Tick the permission on [your app's page](https://play.maple.music/developers) and save. Your token stays the same.
 
 | App                                                                 | Permission                         |
 | ------------------------------------------------------------------- | ---------------------------------- |
 | [A remote](/remotes)                                                | See and control your Maple devices |
 | [A now playing display](/listening#show-what-someone-plays)         | See what you're listening to       |
 | [Sharing what your app plays](/listening#share-what-your-app-plays) | Share what you're listening to     |
+| [Sending songs to Maple](/transfers#send-songs)                     | Send songs to you                  |
 
 ## Building with AI
 

@@ -14,6 +14,7 @@ A Maple app is anything outside of Maple that links to someone's Maple account. 
 | **A remote** for your phone or computer, like a Stream Deck button            | [Remotes](/remotes)                        |
 | **A music player** that shows your friends what you're listening to           | [Listening activity](/listening)           |
 | **A status display or bot** that shows what you're currently playing in Maple | [Permissions](/permissions#listening-read) |
+| **A downloader or backup** that adds songs to Maple, or keeps copies of them  | [Sending and receiving songs](/transfers)  |
 
 An app can use any combination of these permissions.
 
@@ -33,9 +34,8 @@ Make the app, run it on your own computer or a Raspberry Pi, and link it once. Y
 
 - **See anything people haven't allowed.** They choose when they link the app, and can remove it at any time.
 - **Get into the account.** Apps never see a password or email address, and can't change account settings.
-- **Copy music.** Songs stay on people's own devices. An app can be allowed to see their names, but not the files*
-
-> Peer to peer transfer support will be available in Maple apps at a later date.
+- **Copy a whole library quietly.** Without asking, an app can only be allowed to get the songs someone plays on it. For anything else, Maple asks them first.
+- **Change or remove songs.** An app can be allowed to add new ones, but the ones already there stay as they are.
 
 ## Before you start
 

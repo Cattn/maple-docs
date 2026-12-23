@@ -25,5 +25,6 @@ node --env-file=.env remote.mjs "My speaker" next
 
 - Register first, with `control: false` if your app can't be controlled itself.
 - Commands and queries are the ones listed in [Connect devices](/devices#commands).
+- To add songs to a device's queue without interrupting it, send `enqueue` with `tracks` from its `collection` query. Leave out their `artwork`, and set `next` to `true` to play them next. Maple's own devices skip songs they don't have, and `result.missing` says how many.
 - Check `capabilities.commands` before you show a control. If it's missing, the device supports them all.
 - `connect:sync` and `connect:state` include `age`, how many milliseconds old the state is. If the device is playing, add `age / 1000` to `position`, which is in seconds.

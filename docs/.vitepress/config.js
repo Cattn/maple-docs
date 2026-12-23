@@ -14,7 +14,8 @@ const sidebar = [
 		items: [
 			{ text: 'Connect devices', link: '/devices' },
 			{ text: 'Remotes', link: '/remotes' },
-			{ text: 'Listening activity', link: '/listening' }
+			{ text: 'Listening activity', link: '/listening' },
+			{ text: 'Sending and receiving songs', link: '/transfers' }
 		]
 	},
 	{

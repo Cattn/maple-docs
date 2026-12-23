@@ -1,4 +1,12 @@
-type Scope = 'listening:read' | 'listening:write' | 'connect:device' | 'connect:remote';
+type Scope =
+	| 'listening:read'
+	| 'listening:write'
+	| 'connect:device'
+	| 'connect:remote'
+	| 'transfer:receive'
+	| 'transfer:automatic'
+	| 'transfer:send'
+	| 'transfer:add';
 
 type Reply = { ok: true } | { ok: false; error: string };
 
@@ -63,6 +71,7 @@ interface Registration {
 	trackCount?: number;
 	capabilities?: {
 		control: boolean;
+		receive?: boolean;
 		commands?: Command['type'][];
 		library?: boolean;
 	};
@@ -126,7 +135,23 @@ type Command =
 	| { type: 'shuffle'; enabled: boolean }
 	| { type: 'loop'; mode: 'off' | 'all' | 'one' }
 	| { type: 'playIndex'; index: number }
-	| { type: 'playCollection'; kind: CollectionKind; id?: string; trackId?: string };
+	| { type: 'playCollection'; kind: CollectionKind; id?: string; trackId?: string }
+	| { type: 'continue'; snapshot: Snapshot; replace?: boolean; exact?: boolean }
+	| { type: 'enqueue'; tracks: Track[]; next?: boolean };
+
+interface Snapshot {
+	before?: Track[];
+	current: Track;
+	queue: Track[];
+	position: number;
+	playing: boolean;
+	shuffle: boolean;
+	loop: 'off' | 'all' | 'one';
+	source: { type: string; id?: string; label?: string; edited?: boolean };
+}
+
+type QueueReply =
+	{ ok: true; result: { matched: boolean; missing: number } } | { ok: false; error: string };
 
 interface Collection {
 	kind: CollectionKind;
@@ -155,3 +180,74 @@ type QueryResult =
 	| { type: 'artwork'; artwork: Record<string, string | null> };
 
 type QueryReply = { ok: true; result: QueryResult } | { ok: false; error: string };
+
+interface AudioFile {
+	name: string;
+	size: number;
+	type: string;
+}
+
+interface Batch {
+	id: string;
+	index: number;
+	count: number;
+	remainingBytes: number;
+	tracks?: { title: string; artist: string; file: AudioFile }[];
+	album?: string;
+	albumArtist?: string;
+	playlist?: string;
+}
+
+interface Offer {
+	targetDeviceId?: string;
+	file: AudioFile;
+	batch?: Batch;
+}
+
+interface IncomingOffer extends Offer {
+	id: string;
+	sender: Device;
+}
+
+type TransferReply = { ok: true; transferId: string } | { ok: false; error: string };
+
+type Outcome = 'completed' | 'failed';
+
+type EndReason = Outcome | 'cancelled' | 'disconnected' | 'unauthorized' | 'expired';
+
+interface Song {
+	id: string;
+	title: string;
+	artist: string;
+	album: string;
+	year: number;
+	genre?: string;
+	fileName: string;
+	duration: number;
+	trackNumber: number;
+	disk: number;
+	ext: string;
+	lyrics?: { text: string; time?: number }[];
+}
+
+interface Cover {
+	bytes: ArrayBuffer;
+	type: string;
+}
+
+type PeerMessage =
+	| {
+			type: 'start';
+			transferId: string;
+			size: number;
+			chunkSize: 16384;
+			sendWindow: 262144;
+			track: Song;
+			album?: { id?: string; name: string; artist: string; year: number; genre?: string };
+			artwork?: Cover;
+			playlist?: { name: string; description: string; createdAt?: number; modifiedAt?: number };
+			playlistArtwork?: Cover;
+	  }
+	| { type: 'ack'; nextOffset: number }
+	| { type: 'chunk'; offset: number; bytes: ArrayBuffer }
+	| { type: 'end'; sha256: string };
