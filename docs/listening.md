@@ -23,7 +23,7 @@ const { listening } = await response.json();
 
 ## Share what your app plays
 
-For music players. The songs show up for the person's friends and on Discord. This needs `listening:write`:
+For music players. The songs show up for the person's friends, and on their Discord profile if they connected it in Maple's settings. This needs `listening:write`:
 
 <<< ../examples/share.mjs{js}
 
@@ -36,7 +36,7 @@ For music players. The songs show up for the person's friends and on Discord. Th
 - Without an update for 90 seconds, Maple considers the song over.
 - Only one device is shown at a time, and the newest `playbackStart` wins.
 - If someone starts playing elsewhere, your updates return `ok: false`. Stop sending them until your next song.
-- Set `discord` to `false` to leave Discord out.
+- To leave Discord out, add `discord: false` to `playbackStart`.
 - Friends only see it if the person's listening is public.
 
 ### Cover art

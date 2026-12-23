@@ -17,14 +17,13 @@ socket.on('connect', async () => {
 		artist: 'Paper Lanterns',
 		album: 'After Hours',
 		duration: 214,
-		position: position(),
-		discord: true
+		position: position()
 	});
 	console.log(reply.ok ? 'Sharing Night Drive. Press Ctrl+C to stop.' : reply.error);
 });
 
 setInterval(() => {
-	socket.emit('playbackUpdate', { playbackId, playing: true, position: position(), discord: true });
+	socket.emit('playbackUpdate', { playbackId, playing: true, position: position() });
 }, 30_000);
 
 socket.on('connect_error', (error) => console.error(error.message));

@@ -49,7 +49,7 @@ interface PlaybackStart {
 	playing?: boolean;
 	position?: number;
 	playbackRate?: number;
-	discord: boolean;
+	discord?: boolean;
 }
 
 interface PlaybackUpdate {
@@ -58,7 +58,7 @@ interface PlaybackUpdate {
 	position: number;
 	playbackRate?: number;
 	duration?: number | null;
-	discord: boolean;
+	discord?: boolean;
 }
 
 interface PlaybackStop {
