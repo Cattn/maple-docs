@@ -21,6 +21,7 @@ const sidebar = [
 		text: 'Details',
 		items: [
 			{ text: 'Linking', link: '/linking' },
+			{ text: 'Personal tokens', link: '/personal-tokens' },
 			{ text: 'Permissions', link: '/permissions' },
 			{ text: 'Reference', link: '/reference' }
 		]

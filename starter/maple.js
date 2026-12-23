@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { io } from 'socket.io-client';
 
 const CLIENT_ID = 'PASTE_YOUR_CLIENT_ID';
+const PERSONAL_TOKEN = process.env.MAPLE_TOKEN;
 const API = 'https://api.maple.music';
 const DEVICE_ID = '00000000-0000-4000-8000-000000000001';
 const TOKENS = new URL('tokens.json', import.meta.url);
@@ -55,6 +56,7 @@ async function link(scope) {
 }
 
 async function getToken(scopes, renew) {
+	if (PERSONAL_TOKEN) return PERSONAL_TOKEN;
 	const scope = ['offline_access', ...scopes].join(' ');
 	const { [scope]: saved } = await loadTokens();
 	if (!saved) return link(scope);
@@ -96,6 +98,7 @@ export async function connect({ scopes, device, onReady }) {
 
 	socket.on('connect_error', (error) => {
 		renew = error.message.includes('Invalid session');
+		if (renew && PERSONAL_TOKEN) return console.error('Maple refused your personal token.');
 		retry();
 	});
 	socket.on('disconnect', (reason) => {

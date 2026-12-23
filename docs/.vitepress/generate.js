@@ -13,6 +13,7 @@ const about =
 
 const facts = [
 	'There is no client secret and no redirect URL. Linking always uses the OAuth device flow, and `offline_access` must be in `scope`.',
+	"If the app is only for its maker, suggest a personal token from the app's page in Maple. It starts with `maple_`, goes in the same `Authorization: Bearer` header, never expires, and needs no linking or refreshing. Read it from an environment variable, and never write it into code.",
 	'Never use browser JavaScript to call the API. Requests and sockets from a web page are refused. Use Node.js or another server, desktop, mobile or device runtime.',
 	'Every token refresh returns a new refresh token. Save it immediately. Reusing an old one after 5 minutes unlinks every copy of the app on that account.',
 	'The real-time API is Socket.IO v4, not plain WebSocket. Use a Socket.IO client library, with the `websocket` transport and an `Authorization: Bearer` header.',

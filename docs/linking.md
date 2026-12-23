@@ -4,6 +4,8 @@
 
 Maple uses the standard [OAuth device flow](https://datatracker.ietf.org/doc/html/rfc8628), so your language may already have a library for it. There's no client secret.
 
+Is your app only for your own account? A [personal token](/personal-tokens) skips all of this.
+
 ## 1. Ask for a code
 
 ```sh

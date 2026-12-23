@@ -27,7 +27,7 @@ There's no approval process. Apps that Maple hasn't checked say "Not reviewed by
 
 ## Making something just for you
 
-Make the app, run it on your own computer or a Raspberry Pi, and link it once. You don't need a website, a server or a public address, and nobody else sees it.
+Make the app, run it on your own computer or a Raspberry Pi, and link it once. You don't need a website, a server or a public address, and nobody else sees it. For small scripts, a [personal token](/personal-tokens) even skips the linking.
 
 ## What apps can't do
 

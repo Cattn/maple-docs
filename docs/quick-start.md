@@ -43,7 +43,7 @@ It prints a link. Open it, check that it's your app, and choose **Allow**. A few
 My speaker is in Maple Connect.
 ```
 
-You only do this once. The next time, it connects by itself.
+You only do this once. The next time, it connects by itself. If the app is just for you, you can skip this step with a [personal token](/personal-tokens).
 
 ## 5. Control it
 

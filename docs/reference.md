@@ -13,7 +13,7 @@ Everything an app can use, in one place. The base address is `https://api.maple.
 | `PUT /user/manage/me/albumArt` | `listening:write` | Multipart form: `playbackId`, `albumArt`              |
 | `GET /public/get/pfp/:id`      | None              | Returns someone's profile picture                     |
 
-Send `Authorization: Bearer ACCESS_TOKEN` to the ones that need a permission. A `403` has `insufficient_scope` or `not_available_to_apps` in `error`.
+Send `Authorization: Bearer TOKEN` to the ones that need a permission, with an access token or a [personal token](/personal-tokens). A `403` has `insufficient_scope` or `not_available_to_apps` in `error`.
 
 ## Events you send
 
@@ -52,6 +52,7 @@ Anything else replies `{ ok: false, error }`.
 | Codes                      | 10 a minute, and each lasts 15 minutes |
 | Access token               | 1 hour                                 |
 | Refresh token              | 1 year from the last use               |
+| Personal token             | Doesn't expire. One per app.           |
 | Answering a command        | 6 seconds                              |
 | Answering a query          | 10 seconds, and 900 KB                 |
 | `queue` in a state         | 50 songs                               |
