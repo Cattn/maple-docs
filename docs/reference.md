@@ -31,7 +31,6 @@ Except for `connect:state`, they all take a callback for the reply.
 | `playbackStop`    | `listening:write`                                        | `PlaybackStop`                | `Reply`         |
 | `peer:request`    | `transfer:receive`                                       | `{ trackIds }`                | `Reply`         |
 | `peer:respond`    | `transfer:receive`                                       | `{ transferId, accepted }`    | `TransferReply` |
-| `peer:ready`      | `transfer:receive`                                       | `{ transferId, peerId }`      | `TransferReply` |
 | `peer:offer`      | `transfer:send`                                          | `Offer`                       | `TransferReply` |
 | `peer:finish`     | `transfer:receive` or `transfer:send`                    | `{ transferId, outcome }`     | `TransferReply` |
 | `peer:cancel`     | `transfer:receive` or `transfer:send`                    | `{ transferId }`              | `TransferReply` |
@@ -50,7 +49,7 @@ Anything else replies `{ ok: false, error }`.
 | `playbackOwnership` | `listening:write`                     | `{ playbackId }` of the song being shown, or `null`       |
 | `peer:incoming`     | `transfer:receive`                    | `IncomingOffer`                                           |
 | `peer:decision`     | `transfer:send`                       | `{ transferId, accepted }`                                |
-| `peer:connect`      | `transfer:send`                       | `{ transferId, peerId }`                                  |
+| `peer:connect`      | `transfer:send`                       | `{ transferId }`                                          |
 | `peer:ended`        | `transfer:receive` or `transfer:send` | `{ transferId, reason }`                                  |
 
 `from` is the `{ id, name }` of the device that sent it.

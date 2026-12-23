@@ -51,9 +51,13 @@ socket.on('peer:incoming', async ({ id: transferId, file, batch }) => {
 	const reply = await ask('peer:respond', { transferId, accepted: true });
 	if (!reply.ok) return console.error(reply.error);
 
-	const peer = new Peer({ host: new URL(API).hostname, port: 443, path: '/peerjs', secure: true });
+	const peer = new Peer(transferId, {
+		host: new URL(API).hostname,
+		port: 443,
+		path: '/peerjs',
+		secure: true
+	});
 	peers.set(transferId, peer);
-	peer.on('open', (peerId) => ask('peer:ready', { transferId, peerId }));
 	peer.on('error', () => ask('peer:finish', { transferId, outcome: 'failed' }));
 	peer.on('connection', async (connection) => {
 		const song = await receive(connection, transferId, file.size).catch(() => null);
