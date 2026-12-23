@@ -73,8 +73,8 @@ You only need this to write it in another language.
 
 1. The sender offers a file with `peer:offer`, and the receiver gets `peer:incoming`.
 2. The receiver answers with `peer:respond`, and the sender gets `peer:decision`.
-3. The receiver opens a [PeerJS](https://peerjs.com) peer at `https://api.maple.music/peerjs`, and sends its ID with `peer:ready`.
-4. The sender gets `peer:connect` with that ID, and connects to it with PeerJS's `binary` serialization over a reliable data channel.
+3. The receiver opens a [PeerJS](https://peerjs.com) peer at `https://api.maple.music/peerjs`, with the `transferId` as its ID.
+4. The sender gets `peer:connect`. It opens a peer with the ID `<transferId>-sender`, and connects to `transferId` with PeerJS's `binary` serialization over a reliable data channel.
 5. They exchange the messages below, then the receiver sends `peer:finish`. Both get `peer:ended`.
 
 | Message | From     | Fields                                                           |
@@ -86,6 +86,8 @@ You only need this to write it in another language.
 
 - `chunkSize` is always 16,384 and `sendWindow` is always 262,144. Every chunk is full size except the last.
 - Never have more than `sendWindow` bytes waiting for an `ack`. Receivers should send one at least every 65,536 bytes, and after the last chunk.
+- Maple only accepts those two IDs, from when the receiver accepts until the transfer ends. Any other ID is refused with a `403`.
+- Listen for connections as soon as you open the receiving peer, since the sender starts right away.
 - Each step has a 15 second limit. If something goes wrong, send `peer:finish` with `outcome: 'failed'`.
 
 The [reference](/reference) has every type.

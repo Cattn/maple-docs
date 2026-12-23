@@ -53,11 +53,16 @@ socket.on('peer:decision', ({ accepted }) => {
 	if (!accepted) console.log('It was declined.');
 });
 
-socket.on('peer:connect', ({ transferId, peerId }) => {
-	peer = new Peer({ host: new URL(API).hostname, port: 443, path: '/peerjs', secure: true });
+socket.on('peer:connect', ({ transferId }) => {
+	peer = new Peer(`${transferId}-sender`, {
+		host: new URL(API).hostname,
+		port: 443,
+		path: '/peerjs',
+		secure: true
+	});
 	peer.on('error', () => ask('peer:finish', { transferId, outcome: 'failed' }));
 	peer.on('open', () => {
-		const connection = peer.connect(peerId, { reliable: true, serialization: 'binary' });
+		const connection = peer.connect(transferId, { reliable: true, serialization: 'binary' });
 		connection.on('open', () => send(connection, transferId));
 	});
 });
