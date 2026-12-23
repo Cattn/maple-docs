@@ -6,7 +6,7 @@
 		"dev": "vitepress dev docs",
 		"build": "vitepress build docs",
 		"preview": "vitepress preview docs",
-		"preview:pages": "wrangler pages dev docs/.vitepress/dist",
+		"preview:cloudflare": "wrangler dev",
 		"format": "prettier --write .",
 		"lint": "prettier --check ."
 	},

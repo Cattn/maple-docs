@@ -21,11 +21,11 @@ With `npm run dev`, these always include your latest changes. `npm run build` wr
 
 ## Deploying
 
-The site is hosted on Cloudflare Pages. When you connect the repo, use:
+The site is hosted on Cloudflare Workers, and `wrangler.jsonc` says which folder to publish. When you connect the repo, use:
 
-| Setting                | Value                  |
-| ---------------------- | ---------------------- |
-| Build command          | `npm run build`        |
-| Build output directory | `docs/.vitepress/dist` |
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Build command  | `npm run build`       |
+| Deploy command | `npx wrangler deploy` |
 
-Every push to `main` then goes live. To check the built site first, run `npm run build` and `npm run preview:pages`.
+Every push to `main` then goes live. To check the built site first, run `npm run build` and `npm run preview:cloudflare`.
