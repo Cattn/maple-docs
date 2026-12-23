@@ -1,0 +1,81 @@
+# Connect devices
+
+A Connect device shows up in Maple next to someone's phone and computer. They can see what it's playing and control it. Your app needs `connect:device` and brings its own music.
+
+The [quick start](/quick-start) builds a working speaker. This page explains each part of it.
+
+## Connecting
+
+Maple uses [Socket.IO](https://socket.io) version 4 over WebSocket, at `https://api.maple.music`. Send your access token when you connect:
+
+```js
+const socket = io('https://api.maple.music', {
+	transports: ['websocket'],
+	extraHeaders: { authorization: `Bearer ${accessToken}` }
+});
+```
+
+The connection stays open after the token expires, so you only need a new one to reconnect. If Maple answers with `Invalid session`, refresh your token first. `connect()` in the starter's `maple.js` handles all of this.
+
+## Registering
+
+Send `peer:register` every time you connect:
+
+```js
+socket.on('connect', async () => {
+	const reply = await socket.emitWithAck('peer:register', {
+		id: '3f0c1c7e-5b0e-4a53-9f43-2f1b7a5d8c10',
+		name: 'My speaker',
+		capabilities: { control: true, commands: ['seek', 'volume'] },
+		protocol: 1
+	});
+});
+```
+
+| Field                   |                                                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `id`                    | A UUID that stays the same for this device. Maple combines it with the link and returns the final ID. |
+| `name`                  | What people see in Connect, up to 40 characters.                                                      |
+| `capabilities.control`  | `true` to be controllable.                                                                            |
+| `capabilities.commands` | The extra controls you support. Maple hides the rest.                                                 |
+| `capabilities.library`  | `true` if people can browse playlists on it.                                                          |
+
+One connection is one device. Open another connection for each extra speaker.
+
+## Sending state
+
+Send `connect:state` whenever something changes. Maple works out the position between updates. Send `null` when nothing is loaded.
+
+- Times are in seconds, and `volume` goes from 0 to 100.
+- `loop` is `off`, `all` or `one`.
+- `queue` is up to 50 upcoming songs.
+- `track.artwork` is optional: a JPG, PNG or WebP as a `data:` URL, up to 96,000 characters.
+
+Every other field in the [example](/quick-start#make-it-yours) is required. Maple ignores a state with missing or invalid fields, without an error.
+
+## Commands
+
+Answer `connect:command` within 6 seconds with `{ ok: true }`, or `{ ok: false, error: 'Why' }` to show a message.
+
+| Command                                       | Comes with                                   |
+| --------------------------------------------- | -------------------------------------------- |
+| `toggle`, `play`, `pause`, `next`, `previous` | Nothing. Support all five.                   |
+| `seek`                                        | `position`                                   |
+| `volume`                                      | `volume`                                     |
+| `shuffle`                                     | `enabled`                                    |
+| `loop`                                        | `mode`                                       |
+| `playIndex`                                   | `index` in the queue you sent, starting at 0 |
+| `playCollection`                              | `kind`, and maybe `id` and `trackId`         |
+
+## Playlists
+
+With `library: true`, Maple sends `connect:query`. Reply within 10 seconds with `{ ok: true, result }`, where `result` has the same `type` as the query.
+
+| Query        | Result                                                |
+| ------------ | ----------------------------------------------------- |
+| `library`    | `playlists`, `albumCount`, `trackCount`               |
+| `albums`     | `items`, `offset`, `total`                            |
+| `collection` | `collection`, `tracks`, `offset`, `total`             |
+| `artwork`    | `artwork`: a `data:` URL or `null` for each `kind:id` |
+
+A playlist or album is `{ kind, id, name, subtitle, count }`, where `kind` is `playlist`, `album` or `library`. Lists come in pages, using `offset` and `limit` from the query. The [reference](/reference) has every type.

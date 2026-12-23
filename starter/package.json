@@ -1,0 +1,14 @@
+{
+	"name": "my-maple-app",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "node app.js"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"socket.io-client": "^4.8.4"
+	}
+}

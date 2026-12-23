@@ -1,0 +1,22 @@
+{
+	"name": "maple-docs",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vitepress dev docs",
+		"build": "vitepress build docs",
+		"preview": "vitepress preview docs",
+		"preview:pages": "wrangler pages dev docs/.vitepress/dist",
+		"format": "prettier --write .",
+		"lint": "prettier --check ."
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"devDependencies": {
+		"fflate": "^0.8.4",
+		"prettier": "^3.10.3",
+		"vitepress": "^1.6.4",
+		"wrangler": "^4.177.0"
+	}
+}
