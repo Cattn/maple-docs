@@ -1,12 +1,30 @@
 # Linking
 
-`maple.js` in the [starter](/quick-start#let-other-people-use-it) does all of this for you. Read on if you're using another language, or want to know how it works.
+Linking lets other people use your app with their own Maple account. If it's only for you, use a [personal token](/personal-tokens) instead.
+
+## In Node.js
+
+This file links an account, saves its tokens, renews them, and reconnects when needed. Save it as `link.mjs` next to your app, and paste in the client ID from [your app's page](https://play.maple.music/developers). It isn't a secret.
+
+<<< ../examples/link.mjs{js}
+
+Then change how your app connects. In `speaker.mjs` from the [quick start](/quick-start), replace `io(…)` and its import with:
+
+```js
+import { connect } from './link.mjs';
+
+const socket = await connect('connect:device');
+```
+
+List the [permissions](/permissions) you need, separated by spaces. The first time, it prints a link where someone can allow your app. After that, it connects by itself.
+
+## In other languages
 
 Maple uses the standard [OAuth device flow](https://datatracker.ietf.org/doc/html/rfc8628), so your language may already have a library for it. There's no client secret.
 
 Is your app only for your own account? A [personal token](/personal-tokens) skips all of this.
 
-## 1. Ask for a code
+### 1. Ask for a code
 
 ```sh
 curl https://api.maple.music/api/auth/device/code \
@@ -27,11 +45,11 @@ curl https://api.maple.music/api/auth/device/code \
 }
 ```
 
-## 2. Show it
+### 2. Show it
 
 Show `user_code` and `verification_uri`. If your app has a screen, turn `verification_uri_complete` into a QR code. If it runs on the person's computer, open it for them.
 
-## 3. Wait for your tokens
+### 3. Wait for your tokens
 
 Send this every `interval` seconds:
 
@@ -58,7 +76,7 @@ curl https://api.maple.music/get/me \
   -H "Authorization: Bearer THE_ACCESS_TOKEN"
 ```
 
-## 4. Keep it linked
+### 4. Keep it linked
 
 An access token lasts an hour. Get a new one with the refresh token:
 

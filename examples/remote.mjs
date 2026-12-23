@@ -1,10 +1,19 @@
-import { connect } from './maple.js';
+import { io } from 'socket.io-client';
+
+const socket = io('https://api.maple.music', {
+	transports: ['websocket'],
+	extraHeaders: { authorization: `Bearer ${process.env.MAPLE_TOKEN}` }
+});
 
 const [name, type = 'toggle'] = process.argv.slice(2);
 
-const socket = await connect({
-	scopes: ['connect:remote'],
-	device: { name: 'My remote', capabilities: { control: false } }
+socket.on('connect', () => {
+	socket.emit('peer:register', {
+		id: '8a1d6f0b-2f5c-4c0e-8d57-6b1f0e9a4c22',
+		name: 'My remote',
+		capabilities: { control: false },
+		protocol: 1
+	});
 });
 
 socket.once('peer:devices', async (devices) => {
@@ -24,3 +33,5 @@ socket.once('peer:devices', async (devices) => {
 	}
 	socket.disconnect();
 });
+
+socket.on('connect_error', (error) => console.error(error.message));

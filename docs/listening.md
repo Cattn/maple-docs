@@ -2,28 +2,30 @@
 
 There are two sides to this. An app can show what someone is listening to, or add to it. Neither needs Connect.
 
+Set up a project like in the [quick start](/quick-start), and run these files the same way.
+
 ## Show what someone plays
 
-For status displays and bots. This needs `listening:read`, and is `now-playing.js` from the [starter](/quick-start#_2-get-the-starter):
+For status displays and bots. This needs `listening:read`:
 
-<<< ../starter/now-playing.js
+<<< ../examples/now-playing.mjs{js}
 
 Maple sends the `listening` event when you connect and whenever something changes. `lastPlayed` has the last song when nothing is playing.
 
 If you only need it once, `GET /get/me` returns the same `listening`:
 
 ```js
-import { request } from './maple.js';
-
-const response = await request('/get/me', { scopes: ['listening:read'] });
+const response = await fetch('https://api.maple.music/get/me', {
+	headers: { authorization: `Bearer ${process.env.MAPLE_TOKEN}` }
+});
 const { listening } = await response.json();
 ```
 
 ## Share what your app plays
 
-For music players. The songs show up for the person's friends and on Discord. This needs `listening:write`, and is `share.js` from the starter:
+For music players. The songs show up for the person's friends and on Discord. This needs `listening:write`:
 
-<<< ../starter/share.js
+<<< ../examples/share.mjs{js}
 
 | Event            | When to send it                                            |
 | ---------------- | ---------------------------------------------------------- |

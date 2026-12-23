@@ -13,7 +13,7 @@ npm run dev
 
 Some of what you see comes from other files:
 
-- `starter/` is the project people download. The pages show its code, and `starter.zip` is made from it.
+- `examples/` has the code the pages show. Each file should work by itself when copied.
 - `reference/types.ts` has the types on the Reference page. Keep it in line with `api/types` in [Maple](https://github.com/Cattn/Maple).
 - `llms.txt`, `llms-full.txt` and a Markdown copy of each page are made from all of the above, for AI assistants. The advice at the top of them is in `docs/.vitepress/generate.js`.
 

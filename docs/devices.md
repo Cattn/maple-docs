@@ -15,7 +15,7 @@ const socket = io('https://api.maple.music', {
 });
 ```
 
-The connection stays open after the token expires, so you only need a new one to reconnect. If Maple answers with `Invalid session`, refresh your token first. `connect()` in the starter's `maple.js` handles all of this.
+The connection stays open after the token expires, so you only need a new one to reconnect. If Maple answers with `Invalid session`, refresh your token first. `connect()` in [`link.mjs`](/linking#in-node-js) handles this. A [personal token](/personal-tokens) doesn't expire, so you don't need any of it.
 
 ## Registering
 
@@ -51,7 +51,7 @@ Send `connect:state` whenever something changes. Maple works out the position be
 - `queue` is up to 50 upcoming songs.
 - `track.artwork` is optional: a JPG, PNG or WebP as a `data:` URL, up to 96,000 characters.
 
-Every other field in the [example](/quick-start#make-it-yours) is required. Maple ignores a state with missing or invalid fields, without an error.
+Every other field in the [example](/quick-start#_3-add-the-code) is required. Maple ignores a state with missing or invalid fields, without an error.
 
 ## Commands
 

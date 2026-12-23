@@ -2,15 +2,15 @@
 
 A remote sees and controls someone's Maple devices, like a Stream Deck button or a watch app. It needs `connect:remote`.
 
-This is `remote.js` from the [starter](/quick-start#_2-get-the-starter):
+Set up a project like in the [quick start](/quick-start), and save this as `remote.mjs`:
 
-<<< ../starter/remote.js
+<<< ../examples/remote.mjs{js}
 
 List the devices, or control one by name:
 
 ```sh
-node remote.js
-node remote.js "My speaker" next
+node --env-file=.env remote.mjs
+node --env-file=.env remote.mjs "My speaker" next
 ```
 
 ## What you can do

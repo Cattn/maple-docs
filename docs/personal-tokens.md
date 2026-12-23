@@ -14,9 +14,7 @@ Send it like an access token. This shows what you're playing, and needs `listeni
 curl https://api.maple.music/get/me -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-The [starter](/quick-start#_2-get-the-starter) reads it from `token.env`, or from `MAPLE_TOKEN` in your environment.
-
-You can use it for [connections](/devices#connecting) too, in the same `Authorization` header. If you connect several devices with one token, give each its own `id` when you register.
+You can use it for [connections](/devices#connecting) too, in the same `Authorization` header. The [quick start](/quick-start) does that. If you connect several devices with one token, give each its own `id` when you register.
 
 ## Good to know
 
