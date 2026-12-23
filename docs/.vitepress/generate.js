@@ -18,7 +18,9 @@ const facts = [
 	'The real-time API is Socket.IO v4, not plain WebSocket. Use a Socket.IO client library, with the `websocket` transport and an `Authorization: Bearer` header.',
 	'Send `peer:register` after every connect, including reconnects, and send the current state again.',
 	'Maple silently ignores an invalid `connect:state`. If a device shows nothing playing, check that every field is present and every track has `id`, `title`, `artist`, `album` and `duration`.',
-	'Apps bring their own audio. Maple never sends songs to an app, and apps cannot transfer songs, manage friends or change account settings.',
+	'Maple sends an app audio files only with `transfer:receive`, over PeerJS and never over HTTP. Without it, apps bring their own audio. Apps cannot manage friends or change account settings.',
+	'Two permissions do nothing alone: `transfer:automatic` needs `transfer:receive`, and `transfer:add` needs `transfer:send`.',
+	"Load files and settings before calling `io()`. If anything is awaited between `io()` and `socket.on('connect')`, the event can be missed.",
 	'Only ask for the permissions the app uses. They must also be turned on for the app at https://play.maple.music/developers.',
 	'In JavaScript, start from the files under "Examples". They use a personal token. To link other people\'s accounts, use `link.mjs` as it is instead of writing the linking code again. In other languages, port it.'
 ];
@@ -108,7 +110,7 @@ ${pages.map((entry) => `---\n\nSource: ${entry.url}\n\n${toMarkdown(entry, inclu
 
 # Examples
 
-Each file works by itself, except that \`link.mjs\` is a helper for linking other people's accounts. Run \`npm install socket.io-client\`, put a personal token in \`.env\` as \`MAPLE_TOKEN\`, then run \`node --env-file=.env speaker.mjs\`.
+Each file works by itself, except that \`link.mjs\` is a helper for linking other people's accounts. Run \`npm install socket.io-client\` (for \`receive.mjs\` and \`send.mjs\`, also \`peerjs node-datachannel music-metadata\`), put a personal token in \`.env\` as \`MAPLE_TOKEN\`, then run \`node --env-file=.env speaker.mjs\`.
 
 ${examples.map((name) => `## ${name}\n\n${code(`examples/${name}`)}`).join('\n\n')}
 `;
